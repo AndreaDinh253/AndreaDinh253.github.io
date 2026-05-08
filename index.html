@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+  <title>Dingei</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Keep hidden from search engines -->
+  <meta name="robots" content="noindex, nofollow">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: #000;
+  color: #fff;
+}
+
+/* Hero name */
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem;
+  font-weight: 400;
+  letter-spacing: 3px;
+  margin: 0;
+}
+
+
+/* Section titles */
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #aaa;
+}
+
+.about h2 {
+  margin-top: 40px;
+  margin-bottom: 30px;
+}
+
+.gallery h2 {
+  margin-top: 50px;
+}
+
+.audio-samples h2 {
+  margin-bottom: 50px;
+}
+
+.video h2 {
+  margin-top: 50px;
+  margin-bottom: 30px;
+}
+
+.contact h2 {
+  margin-top: 100px;
+}
+
+/* Body text */
+p {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #bbb;
+}
+
+
+/* Video titles */
+.video p {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin-bottom: 5px;
+}
+
+/* Audio titles */
+.audio p {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin-bottom: 5px;
+}
+
+audio {
+  filter: invert(1) grayscale(1);
+  opacity: 0.8;
+}
+
+/* Header image styles */
+header {
+  height: 88vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+
+  justify-content: center;   /* horizontal center */
+  align-items: center;       /* vertical center */
+
+  text-align: center;        /* center text */
+}
+
+/* Background image layer */
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('Pic2.jpg') center/cover no-repeat;
+
+  animation: zoomLoop 30s ease-in-out infinite;
+  z-index: 0;
+}
+
+/* Dark overlay */
+header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 1;
+}
+
+/* Text stays on top */
+header h1 {
+  position: relative;
+  z-index: 2;
+}
+
+/* Zoom animation */
+@keyframes zoomLoop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Margin of the whole content */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+    .video iframe {
+      width: 100%;
+      height: 400px;
+      border: none;
+    }
+
+    .audio {
+      margin-top: 20px;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+/* Gallery and effects*/
+
+.gallery {
+  display: flex;
+  overflow-x: auto;
+  height: 100vh;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+}
+
+.gallery::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-item {
+  flex: 0 0 70%;
+  height: 80vh;
+  margin: auto 5%;
+  scroll-snap-align: center;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+
+  opacity: 0.4;
+  transform: scale(0.9);
+  transition: all 0.5s ease;
+}
+
+.gallery-item.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/*Contact icons*/
+
+.contact-icons {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.contact-icons a {
+  color: white;
+  font-size: 28px;
+  transition: 0.3s;
+}
+
+.contact-icons a {
+  opacity: 0.8;
+}
+
+.contact-icons a:hover {
+  color: #38bdf8;
+}
+
+/*footer style*/
+
+footer {
+  margin-top: 80px;
+  padding: 40px 0;
+  color: #666;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+footer {
+  border-top: 1px solid #222;
+}
+
+
+</style>
+</head>
+
+
+<script>
+
+/* JS for gallery */
+const gallery = document.getElementById('gallery');
+const items = document.querySelectorAll('.gallery-item');
+let currentIndex = 0;
+const pauseDuration = 3000; // pause 3 seconds on each
+const slideDuration = 800;  // smooth scroll duration in ms
+
+function updateActive() {
+  const center = window.innerWidth / 2;
+  items.forEach(item => {
+    const rect = item.getBoundingClientRect();
+    const itemCenter = rect.left + rect.width / 2;
+    if (Math.abs(center - itemCenter) < rect.width / 2) {
+      item.classList.add('active');
+    } else {
+      item.classList.remove('active');
+    }
+  });
+}
+
+window.addEventListener('load', updateActive);
+window.addEventListener('resize', updateActive);
+gallery.addEventListener('scroll', updateActive);
+
+// Horizontal wheel scroll for desktop
+gallery.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  gallery.scrollLeft += e.deltaY;
+  stopAutoScroll();
+});
+
+// Auto-slide with pause
+let autoScrollTimeout;
+function autoScroll() {
+  const itemWidth = items[0].offsetWidth + 40; // width + margin
+  currentIndex = (currentIndex + 1) % items.length;
+  gallery.scrollTo({
+    left: currentIndex * itemWidth,
+    behavior: 'smooth'
+  });
+  autoScrollTimeout = setTimeout(autoScroll, pauseDuration + slideDuration);
+}
+
+// Stop auto-scroll if user interacts
+function stopAutoScroll() {
+  clearTimeout(autoScrollTimeout);
+}
+
+gallery.addEventListener('mouseenter', stopAutoScroll);
+gallery.addEventListener('touchstart', stopAutoScroll);
+
+// Start auto-scroll
+setTimeout(autoScroll, pauseDuration);
+</script>
+
+
+<body>
+<header>
+  <h1>Dingei</h1>
+</header>
+
+<section class="about">
+    <div class="container">
+  <h2>About</h2>
+  <p>
+   Dingei is a singer-songwriter based in Helsinki, originally from Vietnam. 
+  </p>
+
+  <p>
+   She crafts songs with introspective narratives, blending folk, alternative rock, soul, jazz, and a jukebox of musical influences from her upbringing. 
+   Drawing from real-life experiences, her music delves into themes such as ambition, family, loss, grief, coming of age, and the feeling of alienation. 
+   Her sound is inspired by that of her musical heroes, including Jeff Buckley, Joni Mitchell, Nina Simone, The Beatles and many others. 
+   Her music lives within the dynamic, shifting between intimate quietness and powerful, soaring intensity.
+  </p>
+
+  <p>
+    She is recording her debut album at the moment, the album will be released in November 2026. 
+  </p>
+</div>
+</section>
+
+<section class="gallery">
+    <div class="container">
+  <h2>Gallery</h2>
+
+  <div class="gallery" id="gallery">
+
+          <div class="gallery-item">
+      <img src="emergenza5.jpg">
+    </div>
+
+          <div class="gallery-item">
+      <img src="emergenza4.jpg">
+    </div>
+
+       <div class="gallery-item">
+      <img src="emergenza3.jpg">
+    </div>
+
+        <div class="gallery-item">
+      <img src="emergenza2.jpg">
+    </div>
+
+    <div class="gallery-item">
+      <img src="emergenza1.jpg">
+    </div>
+
+      <div class="gallery-item">
+      <img src="Pic3.jpg">
+    </div>
+
+
+      <div class="gallery-item">
+      <img src="Pic4.jpg">
+    </div>
+
+  </div>
+</div>
+</section>
+
+
+<section>
+<div class="container">
+  <h2>Audio Samples</h2>
+
+  <div class="audio">
+    <p>My Old Man</p>
+    <audio controls>
+      <source src="MyoldmanDemo.wav" type="audio/wav">
+    </audio>
+  </div>
+
+    <div class="audio">
+    <p>Jewelry Box</p>
+    <audio controls>
+      <source src="JewelryBoxDemo.wav" type="audio/wav">
+    </audio>
+  </div>
+  
+
+</div>
+</section>
+
+
+<section class="video">
+    <div class="container">
+  <h2>Video</h2>
+  <p>Here (Live Performance)</p>
+  <iframe src="https://www.youtube.com/embed/eQDWQPBw0dg?si=T6-D-mACFQbp0QK0" allowfullscreen></iframe>
+  </div>
+</section>
+
+<section class="contact">
+    <div class="container">
+  <h2>Contact</h2>
+
+  <div class="contact-icons">
+    <a href="mailto:dingeimusic@gmail.com">
+      <i class="fas fa-envelope"></i>
+    </a>
+
+    <a href="https://instagram.com/imdingei" target="_blank">
+      <i class="fab fa-instagram"></i>
+    </a>
+  </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Dingei</p>
+  </div>
+</footer>
+
+</section>
+    
+</body>
+
+</html>
